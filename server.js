@@ -11,7 +11,7 @@ app.set("trust proxy", 1);
 //   CLOUDFLARE_EMAIL_TOKEN  API token con permiso "Email Sending Write"
 //   CONTACT_TO              casilla que recibe las consultas
 //   CONTACT_FROM            remitente, de un dominio habilitado en Email Sending
-const CONTACT_TO = process.env.CONTACT_TO || "lopeznietomaximiliano@gmail.com";
+const CONTACT_TO = process.env.CONTACT_TO || "max.soft.arg@gmail.com";
 const CONTACT_FROM = process.env.CONTACT_FROM || "contacto@maxsoftware.com.ar";
 
 const SERVICIOS = [
