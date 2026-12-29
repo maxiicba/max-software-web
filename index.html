@@ -1,422 +1,978 @@
 <!DOCTYPE html>
-<html lang="es" class="snap-y snap-mandatory scroll-pt-16">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>MaxSoftware - Innovación y Eficiencia Operativa</title>
-    <!-- Icono de la página (Favicon) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='2' ry='2'></rect><rect x='9' y='9' width='6' height='6'></rect><line x1='9' y1='1' x2='9' y2='4'></line><line x1='15' y1='1' x2='15' y2='4'></line><line x1='9' y1='20' x2='9' y2='23'></line><line x1='15' y1='20' x2='15' y2='23'></line><line x1='20' y1='9' x2='23' y2='9'></line><line x1='20' y1='15' x2='23' y2='15'></line><line x1='1' y1='9' x2='4' y2='9'></line><line x1='1' y1='15' x2='4' y2='15'></line></svg>">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxSoftware — Software a medida, agentes de IA y automatización</title>
+    <meta name="description" content="Desarrollamos software a medida, agentes de IA y automatizaciones para empresas argentinas. Sistemas que trabajan solos, operativos en semanas.">
+    <meta name="theme-color" content="#072a9c">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.classList.add('js');</script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
-        
-        :root { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; overflow-x: hidden; width: 100%; -webkit-font-smoothing: antialiased; }
-
-        .animated-mesh {
-            background-color: #f8fafc;
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(45, 212, 191, 0.12) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.12) 0px, transparent 50%);
-            background-attachment: fixed;
+        /* ───────── Base ───────── */
+        :root {
+            --ink: #06143d;
+            --ink-2: #0b1d55;
+            --ink-3: #12286e;
+            --line-d: rgba(255, 255, 255, .09);
+            --paper: #f3f6fc;
+            --card: #ffffff;
+            --line: #dde3ef;
+            --text: #0a1533;
+            --soft: #4d5a73;
+            --mute: #97a2b8;
+            --blue: #0b48f5;
+            --blue-d: #0037dd;
+            --sun: #ffd84a;
+            --ok: #35c48b;
+            --wrap: 1180px;
+            --pad: 24px;
+            --sans: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --mono: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --ease: cubic-bezier(.22, 1, .36, 1);
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, #3b82f6, #2dd4bf, #3b82f6);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: var(--sans);
+            font-size: 17px;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+        ul, ol { list-style: none; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        svg { display: block; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+        .dark :focus-visible { outline-color: var(--sun); }
+
+        .wrap { width: 100%; max-width: calc(var(--wrap) + var(--pad) * 2); margin: 0 auto; padding: 0 var(--pad); }
+        .dark { background: var(--ink); color: #fff; }
+
+        h1, h2 { font-weight: 500; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+        h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+        h3 { font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+        .tone { color: var(--mute); }
+        .dark .tone { color: rgba(255, 255, 255, .45); }
+        .dot { color: var(--blue); }
+
+        .tag, .card .k, .steps small, .ways small { display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5b6470; }
+        .dark .tag, .ways small { color: rgba(255, 255, 255, .55); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid transparent;
+            font-weight: 500; font-size: 15.5px; cursor: pointer; white-space: nowrap;
+            transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease);
+        }
+        .btn:active { transform: scale(.97); }
+        .btn svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+        .btn:hover svg { transform: translateX(3px); }
+        .btn-blue { background: var(--blue); color: #fff; }
+        .btn-blue:hover { background: var(--blue-d); }
+        .btn-white { background: #fff; color: var(--ink); }
+        .btn-white:hover { background: var(--sun); }
+        .btn-ghost { border-color: rgba(255, 255, 255, .22); color: #fff; }
+        .btn-ghost:hover { border-color: #fff; }
+        .btn-ink { background: var(--ink); color: #fff; }
+        .btn-ink:hover { background: var(--blue); }
+
+        .arrow-link {
+            display: inline-flex; align-items: center; gap: 8px; font-weight: 500;
+            padding-bottom: 4px; border-bottom: 1px solid currentColor;
+        }
+        .arrow-link svg { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+        .arrow-link:hover svg { transform: translateX(4px); }
+
+        /* Reveal */
+        .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+        .js .reveal.in { opacity: 1; transform: none; }
+
+        /* ───────── Nav ───────── */
+        .nav {
+            position: fixed; inset: 0 0 auto 0; z-index: 50; height: 68px;
+            color: #fff; border-bottom: 1px solid transparent;
+            transition: background .3s, color .3s, border-color .3s;
+        }
+        .nav.scrolled { background: rgba(6, 20, 61, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line-d); }
+        .nav.light { color: var(--text); }
+        .nav.light.scrolled { background: rgba(243, 246, 252, .85); border-color: var(--line); }
+        .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+        .logo img { width: 30px; height: 30px; display: block; }
+        .nav-links { display: flex; align-items: center; gap: 34px; font-size: 15.5px; }
+        .nav-links a:not(.btn) { opacity: .78; transition: opacity .2s; }
+        .nav-links a:not(.btn):hover { opacity: 1; }
+        .nav .btn { height: 40px; padding: 0 18px; font-size: 15px; }
+        .nav.light .btn-white { background: var(--ink); color: #fff; }
+        .nav.light .btn-white:hover { background: var(--blue); }
+        .burger { display: none; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; position: relative; }
+        .burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease), top .3s var(--ease); }
+        .burger span:first-child { top: 17px; }
+        .burger span:last-child { top: 26px; }
+        .menu-open .burger span:first-child { top: 21.5px; transform: rotate(45deg); }
+        .menu-open .burger span:last-child { top: 21.5px; transform: rotate(-45deg); }
+
+        .menu {
+            position: fixed; inset: 0; z-index: 40; background: var(--ink); color: #fff;
+            padding: 110px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between;
+            opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+        }
+        .menu-open .menu { opacity: 1; visibility: visible; }
+        .menu-open .nav { color: #fff; background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .menu nav a { display: block; padding: 14px 0; font-size: 2.1rem; letter-spacing: -.03em; border-bottom: 1px solid var(--line-d); }
+        .menu small { font-family: var(--mono); font-size: 12px; color: rgba(255, 255, 255, .5); }
+
+        /* ───────── Hero ───────── */
+        .hero { position: relative; padding: 128px 0 0; overflow: hidden; text-align: center; color: #fff; background: linear-gradient(180deg, #072a9c 0%, #0b48f5 40%, #5f8dff 68%, #dfe7fb 88%, var(--paper) 100%); }
+        .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.4px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 62%); mask-image: linear-gradient(180deg, #000, transparent 62%); pointer-events: none; }
+        .hero .wrap { position: relative; }
+        .hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.8rem); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; }
+        .hero-sub { margin: 24px auto 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: rgba(255, 255, 255, .86); max-width: 54ch; }
+        .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+        .hero .btn-white:hover { background: var(--sun); }
+        .btn-ghost { border-color: rgba(255, 255, 255, .45); color: #fff; }
+        .btn-ghost:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+        .hero-art { position: relative; max-width: 540px; margin: 30px auto 0; padding-bottom: 56px; }
+        .hero-art::before { content: ''; position: absolute; left: 8%; right: 8%; top: 24%; bottom: 8%; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), transparent); filter: blur(14px); }
+        .iso { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 34px 34px rgba(7, 42, 156, .28)); }
+        .iso .piece { animation: piece 4.2s ease-in-out infinite; }
+        @keyframes piece { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+        @media (prefers-reduced-motion: reduce) { .iso .piece { animation: none; } }
+        .btn-line { background: #fff; border-color: var(--line); color: var(--text); }
+        .btn-line:hover { border-color: var(--text); }
+
+        /* ───────── Clientes ───────── */
+        .clients { padding: 84px 0 120px; }
+        .trust { display: grid; grid-template-columns: 1fr 1.25fr; gap: 70px; align-items: center; max-width: 1000px; margin: 0 auto; }
+        .trust h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: #55606e; }
+        .trust h2 u { text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+        .marks { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; align-items: center; gap: 38px 30px; color: #5b6470; }
+        .mk { display: flex; flex-direction: column; line-height: 1; white-space: nowrap; transition: color .2s; }
+        .mk:hover { color: var(--text); }
+        .mk small { font-size: 10.5px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+        .mk1 b { font-size: 1.5rem; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; margin-top: 3px; }
+        .mk2 b { font-family: Georgia, 'Times New Roman', serif; font-size: 1.7rem; font-weight: 400; font-style: italic; }
+        .mk2 small { letter-spacing: .42em; margin-bottom: 2px; }
+        .mk3 b { font-size: 1.8rem; font-weight: 300; text-transform: lowercase; letter-spacing: .06em; }
+        .mk3 small { text-align: right; margin-top: 3px; }
+        .mk4 b { font-size: 1.55rem; font-weight: 500; text-transform: uppercase; letter-spacing: .34em; }
+        .mk4 small { letter-spacing: .2em; margin-top: 5px; text-transform: none; font-weight: 400; font-size: 12px; }
+        .mk5 { flex-direction: row; align-items: center; gap: 9px; }
+        .mk5 b { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+        .mk5 small { letter-spacing: .14em; }
+
+        .results { margin-top: 120px; }
+        .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .stat { border-radius: 10px; padding: 30px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; background: var(--card); border: 1px solid var(--line); }
+        .stat b { font-size: clamp(3.2rem, 6.4vw, 5.2rem); font-weight: 500; letter-spacing: -.03em; line-height: .95; }
+        .stat h3 { font-size: 1.2rem; margin-bottom: 6px; }
+        .stat p { color: var(--soft); font-size: 15.5px; max-width: 30ch; }
+        .stat.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+        .stat.ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .stat.blue p, .stat.ink p { color: rgba(255, 255, 255, .75); }
+        .stat.ink b { color: var(--sun); }
+        .stat:not(.blue):not(.ink) b { color: var(--blue); }
+
+        /* ───────── Convergencia (se dibuja con el scroll) ───────── */
+        .weave { position: relative; height: 260vh; background: #fff; border-radius: 50% 50% 50% 50% / 56px 56px 56px 56px; }
+        .weave-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; display: flex; flex-direction: column; padding: 104px 0 44px; }
+        .weave-stage .wrap { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+        .weave h2 { text-align: center; font-size: clamp(1.7rem, 3.5vw, 2.9rem); max-width: 24ch; margin: 0 auto; }
+        .weave h2 span { transition: color .5s; }
+        .weave h2 .b, .weave.done h2 .a { color: var(--mute); }
+        .weave.done h2 .b { color: var(--text); }
+        .weave-art { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1100px; margin: 34px auto 0; }
+        .weave-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .weave-art path { fill: none; stroke: #ced6e5; stroke-width: 1.25; }
+        .weave-art path.pulse { stroke: var(--blue); stroke-width: 2.25; stroke-linecap: round; }
+        .weave-art path.trunk { stroke: var(--blue); stroke-width: 2.25; stroke-linecap: round; }
+        .src { position: absolute; transform: translateX(-50%); z-index: 1; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 8px 20px -12px rgba(6, 20, 61, .3); font-size: 14.5px; white-space: nowrap; }
+        .src svg { width: 16px; height: 16px; color: var(--soft); flex: none; }
+        .src b { font-weight: 600; }
+        .src .more { color: var(--soft); }
+        .chip2 { font-size: 11.5px; font-weight: 500; padding: 2px 7px; border-radius: 5px; background: #fde8e6; color: #a3261c; transition: background .4s, color .4s; }
+        .chip2 .y, .weave.done .chip2 .n { display: none; }
+        .weave.done .chip2 .y { display: inline; }
+        .weave.done .chip2 { background: #e2f6ec; color: #116a43; }
+        .hub { position: absolute; left: 50%; top: 87%; z-index: 1; transform: translateX(-50%) scale(.8); opacity: 0; display: flex; align-items: center; gap: 10px; padding: 9px 20px 9px 9px; background: var(--blue); color: #fff; border-radius: 999px; font-weight: 600; white-space: nowrap; box-shadow: 0 18px 40px -14px rgba(11, 72, 245, .75); transition: opacity .45s, transform .6s var(--ease); }
+        .hub img { width: 30px; height: 30px; display: block; border-radius: 8px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
+        .weave.done .hub { opacity: 1; transform: translateX(-50%) scale(1); }
+        @media (max-width: 900px) { .src .more { display: none; } }
+        @media (max-width: 600px) {
+            .weave { border-radius: 50% 50% 50% 50% / 28px 28px 28px 28px; }
+            .weave-stage { padding: 92px 0 30px; }
+            .src { font-size: 12px; padding: 6px 10px; gap: 0; }
+            .src svg, .chip2 { display: none; }
+            .hub { font-size: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .weave { height: auto; }
+            .weave-stage { position: static; height: 640px; }
         }
 
-        @keyframes shine { to { background-position: 200% center; } }
+        /* ───────── Marquesina ───────── */
+        .scope { padding: 40px 0 120px; text-align: center; overflow: hidden; }
+        .scope p { max-width: 46ch; margin: 18px auto 0; color: var(--soft); }
+        .rows { margin-top: 56px; display: grid; gap: 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+        .row { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+        .row.rev { animation-direction: reverse; animation-duration: 56s; }
+        .rows:hover .row { animation-play-state: paused; }
+        .row ul { display: flex; flex: none; }
+        .row li { font-size: clamp(1.9rem, 4.4vw, 3.3rem); font-weight: 500; letter-spacing: -.02em; color: #cbd3e3; padding: 0 .55em; white-space: nowrap; transition: color .2s; }
+        .row li:hover { color: var(--text); }
+        @keyframes marquee { to { transform: translateX(-50%); } }
 
-        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+        /* ───────── Servicios ───────── */
+        .services { padding: 0 0 120px; }
+        .head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; margin-bottom: 56px; }
+        .head p { color: var(--soft); padding-left: 26px; border-left: 1px solid var(--line); }
+        .dark .head p { color: rgba(255, 255, 255, .65); border-color: var(--line-d); }
+        .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; min-height: 420px; transition: border-color .25s, transform .4s var(--ease), box-shadow .4s var(--ease); }
+        .card:hover { border-color: var(--text); transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(6, 20, 61, .35); }
+        .card .k { margin-bottom: 14px; }
+        .card h3 { font-size: 1.28rem; }
+        .card p { margin-top: 14px; color: var(--soft); font-size: 16px; }
+        .card footer { margin-top: auto; padding-top: 34px; display: flex; align-items: flex-end; justify-content: space-between; }
+        .dots { display: grid; grid-template-columns: repeat(3, 17px); gap: 3px; }
+        .dots i { width: 17px; height: 17px; border-radius: 50%; background: #d3dae8; transition: background .3s; transition-delay: calc(var(--n) * 35ms); }
+        .dots i.f, .card:hover .dots i { background: var(--blue); }
+        .card footer a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s, color .2s, border-color .2s; }
+        .card footer a svg { width: 16px; height: 16px; }
+        .card:hover footer a { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
-        .dark-glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .card.ai { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .card.ai .k { color: var(--sun); }
+        .card.ai p { color: rgba(255, 255, 255, .66); }
+        .card.ai .dots i { background: rgba(255, 255, 255, .16); }
+        .card.ai .dots i.f, .card.ai:hover .dots i { background: var(--sun); }
+        .card.ai footer a { border-color: rgba(255, 255, 255, .25); }
+        .card.ai:hover { border-color: var(--sun); }
+        .card.ai:hover footer a { background: var(--sun); color: var(--ink); border-color: var(--sun); }
 
-        /* Marquee de Clientes Infinito */
-        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-        .marquee-container { display: flex; width: max-content; animation: scroll 35s linear infinite; }
-        .marquee-container:hover { animation-play-state: paused; }
+        /* ───────── Proceso ───────── */
+        .process { position: relative; padding: 120px 0; background: #fff; border-radius: 50% 50% 50% 50% / 56px 56px 56px 56px; }
+        .process .wrap { position: relative; z-index: 2; }
+        .process-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 80px; align-items: start; }
+        .process-intro { position: sticky; top: 120px; }
+        .process-intro h2 { margin: 22px 0 26px; }
+        .process-intro p { color: var(--soft); max-width: 36ch; margin-bottom: 34px; }
+        .steps { position: relative; }
+        .steps::before { content: ''; position: absolute; left: 21px; top: 10px; bottom: 10px; border-left: 1px dashed #c3ccde; }
+        .steps li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 26px; padding-bottom: 54px; }
+        .steps li:last-child { padding-bottom: 0; }
+        .steps .n { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: #fff; position: relative; z-index: 1; box-shadow: 0 0 0 8px #fff; }
+        .steps h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); margin: 6px 0 10px; }
+        .steps p { color: var(--soft); max-width: 46ch; }
 
-        /* FAQ Toggle */
-        .faq-item[open] summary i { transform: rotate(180deg); }
+        .manifesto { margin-top: 110px; padding-top: 70px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2.2fr; gap: 60px; }
+        .manifesto blockquote { font-size: clamp(1.6rem, 3.1vw, 2.5rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.16; text-wrap: balance; }
+        .pillars { display: flex; gap: 14px 36px; flex-wrap: wrap; margin-top: 40px; font-size: 17px; font-weight: 500; }
+        .pillars li { display: flex; align-items: center; gap: 10px; }
+        .pillars li::before { content: ''; width: 20px; height: 20px; border-radius: 5px; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat; }
 
-        /* Prevención de zoom en iOS */
-        input, select, textarea { font-size: 16px !important; }
+        /* ───────── Testimonios ───────── */
+        .voices { padding: 120px 0 130px; }
+        .voices h2 { margin: 22px 0 56px; max-width: 16ch; }
+        .quotes { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+        .quote { border-radius: 10px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 50px; min-height: 360px; background: var(--ink); color: #fff; }
+        .quote.alt { background: var(--blue); }
+        .quote p { font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; }
+        .quote footer { display: flex; align-items: center; gap: 14px; }
+        .quote .av { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .12); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; }
+        .quote b { display: block; font-weight: 500; font-size: 15.5px; }
+        .quote small { font-size: 14px; opacity: .65; }
 
-        @keyframes progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        /* ───────── FAQ ───────── */
+        .faq { padding: 0 0 140px; }
+        .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+        .faq h2 { margin: 22px 0 22px; }
+        .faq-grid > div > p { color: var(--soft); max-width: 32ch; }
+        .faq-grid > div > p a { color: var(--blue); border-bottom: 1px solid currentColor; }
+        details { border-top: 1px solid var(--line); }
+        details:last-child { border-bottom: 1px solid var(--line); }
+        summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: clamp(1.1rem, 1.7vw, 1.35rem); font-weight: 500; letter-spacing: -.02em; }
+        summary::-webkit-details-marker { display: none; }
+        summary i { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: background .2s, border-color .2s, transform .3s var(--ease); }
+        summary i::before, summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+        summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s var(--ease); }
+        details[open] summary i { background: var(--ink); border-color: var(--ink); color: #fff; }
+        details[open] summary i::after { transform: translate(-50%, -50%) rotate(0); }
+        details p { padding: 0 60px 28px 0; color: var(--soft); max-width: 60ch; }
+
+        /* ───────── Contacto ───────── */
+        .contact { position: relative; padding: 130px 0 0; border-radius: 40px 40px 0 0; }
+        .contact .wrap { position: relative; z-index: 2; }
+        .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: start; padding-bottom: 120px; }
+        .contact h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin: 24px 0 26px; }
+        .contact-grid > div > p { color: rgba(255, 255, 255, .65); max-width: 38ch; }
+        .ways { margin-top: 48px; border-top: 1px solid var(--line-d); }
+        .ways a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line-d); transition: color .2s, padding .3s var(--ease); }
+        .ways a:hover { color: var(--sun); padding-left: 8px; }
+        .ways b { font-weight: 400; font-size: 1.1rem; word-break: break-word; }
+        .ways svg { width: 18px; height: 18px; flex: none; }
+
+        .form { background: var(--paper); color: var(--text); border-radius: 12px; padding: 34px; }
+        .form h3 { font-size: 1.4rem; margin-bottom: 6px; }
+        .contact .form > p { color: var(--soft); font-size: 15.5px; margin-bottom: 26px; }
+        .field { display: block; margin-bottom: 16px; }
+        .field span { display: block; font-size: 14px; font-weight: 500; margin-bottom: 7px; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .field input, .field select, .field textarea {
+            width: 100%; font-size: 16px; padding: 13px 15px; border-radius: 8px;
+            border: 1px solid var(--line); background: var(--card); outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .field textarea { resize: vertical; min-height: 116px; }
+        .field select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d5a73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+        .field input::placeholder, .field textarea::placeholder { color: #a9b2c6; }
+        .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(11, 72, 245, .14); }
+        .field span i { font-style: normal; font-weight: 400; color: var(--mute); font-size: 13px; margin-left: 4px; }
+        .field em { display: block; font-style: normal; font-size: 13.5px; color: #a3261c; margin-top: 6px; }
+        .field em:empty { display: none; }
+        .field.bad input, .field.bad textarea { border-color: #d0463b; }
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .form [hidden] { display: none !important; }
+        .sent { text-align: center; padding: 56px 10px; outline: none; }
+        .sent .tick { width: 56px; height: 56px; border-radius: 12px; background: var(--blue); color: #fff; display: inline-grid; place-items: center; margin-bottom: 22px; }
+        .sent .tick svg { width: 28px; height: 28px; }
+        .sent p { color: var(--soft); margin: 8px auto 26px; max-width: 30ch; }
+        .form .sent .btn { width: auto; height: 48px; margin: 0; }
+        .form .btn { width: 100%; height: 54px; margin-top: 6px; }
+        .form .btn[disabled] { opacity: .6; cursor: progress; }
+        .status { display: none; margin-top: 16px; padding: 13px 15px; border-radius: 11px; font-size: 15px; font-weight: 500; }
+        .status.ok { display: block; background: #e2f6ec; color: #116a43; }
+        .status.err { display: block; background: #fde8e6; color: #a3261c; }
+
+        /* ───────── Footer ───────── */
+        .foot { border-top: 1px solid var(--line-d); padding: 64px 0 34px; }
+        .foot-grid { display: grid; grid-template-columns: 1.4fr .8fr .9fr 1.5fr; gap: 40px; }
+        .foot-claim { font-size: 1.35rem; letter-spacing: -.025em; line-height: 1.25; margin-top: 20px; max-width: 22ch; }
+        .foot h4 { margin: 0 0 16px; font-weight: 400; font-size: 14.5px; color: rgba(255, 255, 255, .45); }
+        .foot li { margin-bottom: 9px; }
+        .foot li a { opacity: .85; transition: opacity .2s, color .2s; }
+        .foot li a:hover { opacity: 1; color: var(--sun); }
+        .foot-end { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-d); display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 14px; color: rgba(255, 255, 255, .45); }
+        .top { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); display: grid; place-items: center; color: #fff; transition: background .2s, color .2s; }
+        .top:hover { background: #fff; color: var(--ink); }
+        .top svg { width: 17px; height: 17px; }
+
+        /* ───────── Responsive ───────── */
+        @media (max-width: 1120px) {
+            .cards { grid-template-columns: 1fr 1fr; }
+            .card { min-height: 340px; }
+        }
+        @media (max-width: 980px) {
+            .clients-grid, .head, .process-grid, .faq-grid, .contact-grid, .manifesto { grid-template-columns: 1fr; gap: 40px; }
+            .head p { padding-left: 0; border-left: 0; max-width: 52ch; }
+            .process-intro { position: static; }
+            .card { min-height: 300px; }
+            .quotes { grid-template-columns: 1fr; }
+            .quote { min-height: 0; }
+            .foot-grid { grid-template-columns: 1fr 1fr; }
+            .foot-grid > div:first-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 760px) {
+            :root { --pad: 20px; }
+            body { font-size: 16.5px; }
+            .nav-links { display: none; }
+            .burger { display: block; }
+            .hero { padding-top: 112px; }
+            .hero h1 br { display: none; }
+            .hero-cta .btn { flex: 1; }
+            .hero-art { margin-top: 40px; }
+            .clients { padding: 44px 0 80px; }
+            .trust { grid-template-columns: 1fr; gap: 44px; }
+            .marks { grid-template-columns: repeat(2, auto); gap: 34px 20px; }
+            .results { margin-top: 84px; }
+            .tiles3 { grid-template-columns: 1fr; }
+            .stat { min-height: 200px; padding: 24px; }
+            .scope { padding-bottom: 90px; }
+            .services { padding-bottom: 90px; }
+            .cards { grid-template-columns: 1fr; }
+            .card { min-height: 0; }
+            .contact { border-radius: 26px 26px 0 0; padding-top: 90px; }
+            .process { border-radius: 50% 50% 50% 50% / 28px 28px 28px 28px; padding-top: 90px; }
+            .process { padding-bottom: 90px; }
+            .steps li { gap: 18px; padding-bottom: 42px; }
+            .manifesto { margin-top: 70px; padding-top: 50px; }
+            .voices { padding: 90px 0; }
+            .quote { padding: 26px; }
+            .faq { padding-bottom: 100px; }
+            details p { padding-right: 0; }
+            .contact-grid { padding-bottom: 80px; }
+            .form { padding: 24px 20px; }
+            .two { grid-template-columns: 1fr; gap: 0; }
+            .foot-end { flex-direction: row; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .reveal { opacity: 1; transform: none; }
+            .rows { overflow-x: auto; }
+        }
     </style>
 </head>
-<body class="animated-mesh text-slate-900">
+<body>
 
-    <!-- Header -->
-    <header class="fixed w-full bg-white/80 backdrop-blur-md z-[100] border-b border-slate-200/50 h-16">
-        <div class="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <div class="bg-blue-600 p-1.5 rounded-lg shadow-lg shadow-blue-500/20">
-                    <i data-lucide="cpu" class="text-white w-5 h-5"></i>
-                </div>
-                <span class="text-xl font-bold tracking-tight text-slate-800">Max<span class="text-blue-600">Software</span></span>
-            </div>
-            
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
-                <a href="#inicio" class="hover:text-blue-600 transition-colors">Inicio</a>
-                <a href="#clientes" class="hover:text-blue-600 transition-colors">Impacto</a>
-                <a href="#servicios" class="hover:text-blue-600 transition-colors">Servicios</a>
-                <a href="#contacto" class="px-5 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all shadow-md active:scale-95">Contacto</a>
+    <!-- Navegación -->
+    <header class="nav light" id="nav">
+        <div class="wrap">
+            <a href="#inicio" class="logo" aria-label="MaxSoftware, inicio">
+                <img src="logo.png" alt="" width="30" height="30">
+                MaxSoftware
+            </a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="#clientes">Clientes</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#proceso">Proceso</a>
+                <a href="#faq">Preguntas</a>
+                <a href="#contacto" class="btn btn-white">Hablemos</a>
             </nav>
-
-            <button class="md:hidden p-2 text-slate-600" id="mobile-menu-open">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
+            <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
         </div>
     </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[110] opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="absolute right-0 top-0 h-full w-4/5 max-w-sm bg-white shadow-2xl p-8 transform translate-x-full transition-transform duration-300 flex flex-col">
-            <button class="self-end p-2 text-slate-600 mb-10" id="mobile-menu-close">
-                <i data-lucide="x" class="w-8 h-8"></i>
-            </button>
-            <nav class="flex flex-col space-y-8 text-2xl font-bold text-slate-800">
-                <a href="#inicio" class="mobile-link">Inicio</a>
-                <a href="#clientes" class="mobile-link">Impacto</a>
-                <a href="#servicios" class="mobile-link">Servicios</a>
-                <a href="#nosotros" class="mobile-link">Ingeniería</a>
-                <a href="#contacto" class="mobile-link text-blue-600">Contacto</a>
-            </nav>
-        </div>
+    <div class="menu" id="menu">
+        <nav aria-label="Menú móvil">
+            <a href="#clientes">Clientes</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#faq">Preguntas</a>
+            <a href="#contacto">Hablemos</a>
+        </nav>
+        <small>MaxSoftware · Argentina</small>
     </div>
 
-    <!-- SECCIÓN 1: HERO -->
-    <section id="inicio" class="snap-start relative min-h-[100svh] flex items-center pt-16">
-        <div class="max-w-7xl mx-auto px-6 w-full text-center">
-            <div class="reveal inline-block px-4 py-1.5 mb-6 text-[10px] md:text-xs font-bold tracking-widest text-blue-700 uppercase bg-blue-100/50 rounded-full border border-blue-200">
-                Sistemas que impulsan tu negocio
-            </div>
-            <h1 class="reveal text-4xl sm:text-7xl lg:text-9xl font-black text-slate-900 mb-6 leading-[1.1] tracking-tighter">
-                Potenciamos tu <br><span class="gradient-text">Eficiencia</span>
-            </h1>
-            <p class="reveal text-base sm:text-2xl text-slate-600 mb-10 leading-relaxed max-w-3xl mx-auto">
-                Desarrollamos ingeniería de software enfocada en automatizar procesos críticos y optimizar resultados hoy mismo.
-            </p>
-            <div class="reveal flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#servicios" class="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all flex items-center justify-center gap-3">
-                    Soluciones <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                </a>
-                <a href="#contacto" class="px-8 py-4 glass text-slate-900 rounded-2xl font-bold hover:bg-white transition-all">
-                    Contactar
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 2: CLIENTES (FULL SCREEN) -->
-    <section id="clientes" class="snap-start min-h-[100svh] flex flex-col justify-center py-20 bg-white/40 overflow-hidden relative">
-        <div class="max-w-7xl mx-auto px-6 w-full mb-12 reveal">
-            <h2 class="text-3xl md:text-6xl font-black text-slate-900 mb-4">Impacto Real</h2>
-            <p class="text-lg text-slate-500 max-w-xl leading-relaxed">Empresas que ya transformaron su flujo operativo y escalaron sus resultados con nosotros.</p>
-        </div>
-
-        <div class="reveal py-12 border-y border-slate-200/40 bg-white/30 backdrop-blur-sm">
-            <div class="marquee-container flex items-center gap-12 md:gap-24">
-                <!-- Tanda 1 -->
-                <div class="flex items-center gap-12 md:gap-24 shrink-0 px-6">
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="truck" class="w-8 h-8 text-blue-600"></i> Transporte Rodriguez</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="shopping-bag" class="w-8 h-8 text-blue-600"></i> Ariana Lenceria</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="briefcase" class="w-8 h-8 text-blue-600"></i> Gina Indumentaria</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="factory" class="w-8 h-8 text-blue-600"></i> Lácteos Castel</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="shopping-cart" class="w-8 h-8 text-blue-600"></i> Distrib. MyM</span>
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="inicio" data-nav="dark">
+            <div class="wrap">
+                <h1 class="reveal">Software y agentes de IA<br>que trabajan por tu empresa.</h1>
+                <p class="hero-sub reveal" style="--d:.08s">Desarrollamos sistemas a medida y automatizaciones para que las planillas, los papeles y la carga manual dejen de frenar tu operación.</p>
+                <div class="hero-cta reveal" style="--d:.16s">
+                    <a href="#contacto" class="btn btn-white">Agendar una llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
                 </div>
-                <!-- Clon -->
-                <div class="flex items-center gap-12 md:gap-24 shrink-0 px-6">
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="truck" class="w-8 h-8 text-blue-600"></i> Transporte Rodriguez</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="shopping-bag" class="w-8 h-8 text-blue-600"></i> Ariana Lenceria</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="briefcase" class="w-8 h-8 text-blue-600"></i> Gina Indumentaria</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="factory" class="w-8 h-8 text-blue-600"></i> Lácteos Castel</span>
-                    <span class="flex items-center gap-3 text-xl md:text-4xl font-bold text-slate-400 whitespace-nowrap"><i data-lucide="shopping-cart" class="w-8 h-8 text-blue-600"></i> Distrib. MyM</span>
+                <div class="hero-art reveal" style="--d:.24s">
+                    <svg class="iso" viewBox="-224 -223 648 595" role="img" aria-label="Módulos de Pedidos, Stock, Facturación, Reportes y Consultas integrados en un solo sistema, con un agente de IA que se suma"><g font-family="Outfit, system-ui, sans-serif"><g opacity="0.72"><polygon points="-102.2,0.0 30.7,76.7 30.7,135.7 -102.2,59.0" fill="#7ea3fb"/><polygon points="132.8,17.7 30.7,76.7 30.7,135.7 132.8,76.7" fill="#5c86ee"/><polygon points="0.0,-59.0 132.8,17.7 30.7,76.7 -102.2,0.0" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><g opacity="0.72"><polygon points="-210.0,62.2 -77.2,138.9 -77.2,197.9 -210.0,121.2" fill="#7ea3fb"/><polygon points="25.0,79.9 -77.2,138.9 -77.2,197.9 25.0,138.9" fill="#5c86ee"/><polygon points="-107.8,3.2 25.0,79.9 -77.2,138.9 -210.0,62.2" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><g opacity="0.72"><polygon points="36.3,79.9 169.1,156.6 169.1,215.6 36.3,138.9" fill="#7ea3fb"/><polygon points="271.3,97.6 169.1,156.6 169.1,215.6 271.3,156.6" fill="#5c86ee"/><polygon points="138.5,20.9 271.3,97.6 169.1,156.6 36.3,79.9" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><g opacity="0.72"><polygon points="-71.5,142.2 61.3,218.9 61.3,277.9 -71.5,201.2" fill="#7ea3fb"/><polygon points="163.5,159.9 61.3,218.9 61.3,277.9 163.5,218.9" fill="#5c86ee"/><polygon points="30.7,83.2 163.5,159.9 61.3,218.9 -71.5,142.2" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><g opacity="0.72"><polygon points="174.7,159.9 307.6,236.6 307.6,295.6 174.7,218.9" fill="#7ea3fb"/><polygon points="409.8,177.6 307.6,236.6 307.6,295.6 409.8,236.6" fill="#5c86ee"/><polygon points="276.9,100.9 409.8,177.6 307.6,236.6 174.7,159.9" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><g opacity="0.72"><polygon points="66.9,222.1 199.8,298.8 199.8,357.8 66.9,281.1" fill="#7ea3fb"/><polygon points="302.0,239.8 199.8,298.8 199.8,357.8 302.0,298.8" fill="#5c86ee"/><polygon points="169.1,163.1 302.0,239.8 199.8,298.8 66.9,222.1" fill="#a9c3ff" stroke="#c8d9ff" stroke-width="1" stroke-linejoin="round"/></g><polygon points="0.0,-53.1 122.6,17.7 30.7,70.8 -92.0,0.0" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 6" opacity=".9"/><g><polygon points="-210.0,1.5 -77.2,78.2 -77.2,132.5 -210.0,55.8" fill="#0b48f5"/><polygon points="25.0,19.2 -77.2,78.2 -77.2,132.5 25.0,73.5" fill="#0633c8"/><polygon points="-107.8,-57.5 25.0,19.2 -77.2,78.2 -210.0,1.5" fill="#3f7dff" stroke="#6f9dff" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 -153.3 -15.9)" font-size="16" font-weight="600" fill="#fff">Pedidos</text></g><g><polygon points="36.3,19.2 169.1,95.9 169.1,150.2 36.3,73.5" fill="#0b48f5"/><polygon points="271.3,36.9 169.1,95.9 169.1,150.2 271.3,91.2" fill="#0633c8"/><polygon points="138.5,-39.8 271.3,36.9 169.1,95.9 36.3,19.2" fill="#3f7dff" stroke="#6f9dff" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 93.0 1.8)" font-size="16" font-weight="600" fill="#fff">Stock</text></g><g><polygon points="-71.5,81.4 61.3,158.1 61.3,212.4 -71.5,135.7" fill="#0b48f5"/><polygon points="163.5,99.1 61.3,158.1 61.3,212.4 163.5,153.4" fill="#0633c8"/><polygon points="30.7,22.4 163.5,99.1 61.3,158.1 -71.5,81.4" fill="#3f7dff" stroke="#6f9dff" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 -14.8 64.0)" font-size="16" font-weight="600" fill="#fff">Facturación</text></g><g><polygon points="174.7,99.1 307.6,175.8 307.6,230.1 174.7,153.4" fill="#0b48f5"/><polygon points="409.8,116.8 307.6,175.8 307.6,230.1 409.8,171.1" fill="#0633c8"/><polygon points="276.9,40.1 409.8,116.8 307.6,175.8 174.7,99.1" fill="#3f7dff" stroke="#6f9dff" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 231.5 81.7)" font-size="16" font-weight="600" fill="#fff">Reportes</text></g><g><polygon points="66.9,161.4 199.8,238.1 199.8,292.3 66.9,215.6" fill="#0b48f5"/><polygon points="302.0,179.1 199.8,238.1 199.8,292.3 302.0,233.3" fill="#0633c8"/><polygon points="169.1,102.4 302.0,179.1 199.8,238.1 66.9,161.4" fill="#3f7dff" stroke="#6f9dff" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 123.7 144.0)" font-size="16" font-weight="600" fill="#fff">Consultas</text></g><g class="piece"><polygon points="-102.2,-133.9 30.7,-57.2 30.7,-3.0 -102.2,-79.7" fill="#f7c93a"/><polygon points="132.8,-116.2 30.7,-57.2 30.7,-3.0 132.8,-62.0" fill="#dba91f"/><polygon points="0.0,-192.9 132.8,-116.2 30.7,-57.2 -102.2,-133.9" fill="#ffe178" stroke="#fff0b0" stroke-width="1" stroke-linejoin="round"/><text transform="matrix(0.8660 0.5000 -0.8660 0.5000 -45.5 -151.3)" font-size="16" font-weight="600" fill="#3a2c00">Agente de IA</text></g></g></svg>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="max-w-7xl mx-auto px-6 w-full mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 reveal" style="transition-delay: 0.2s;">
-            <div class="p-6 md:p-8 rounded-3xl bg-blue-50/50 border border-blue-100 flex items-center justify-between md:block">
-                <span class="text-3xl md:text-5xl font-black text-blue-600 mb-1">+40%</span>
-                <p class="text-[10px] md:text-sm font-bold text-slate-700 uppercase tracking-widest">Ahorro Operativo</p>
-            </div>
-            <div class="p-6 md:p-8 rounded-3xl bg-teal-50/50 border border-teal-100 flex items-center justify-between md:block">
-                <span class="text-3xl md:text-5xl font-black text-teal-600 mb-1">24/7</span>
-                <p class="text-[10px] md:text-sm font-bold text-slate-700 uppercase tracking-widest">Sistemas Activos</p>
-            </div>
-            <div class="p-6 md:p-8 rounded-3xl bg-indigo-50/50 border border-indigo-100 flex items-center justify-between md:block">
-                <span class="text-3xl md:text-5xl font-black text-indigo-600 mb-1">100%</span>
-                <p class="text-[10px] md:text-sm font-bold text-slate-700 uppercase tracking-widest">Escalabilidad</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 3: SERVICIOS -->
-    <section id="servicios" class="snap-start py-20 min-h-[100svh] flex items-center">
-        <div class="max-w-7xl mx-auto px-6 w-full">
-            <div class="mb-12 reveal text-center">
-                <h2 class="text-3xl md:text-6xl font-black text-slate-900 mb-4">Nuestra Especialidad</h2>
-                <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="reveal p-8 rounded-[2rem] glass hover:bg-white transition-all shadow-sm group">
-                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20">
-                        <i data-lucide="layers" class="text-white w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-800">Desarrollo Core</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Software robusto para operaciones críticas, diseñado para durar y escalar sin fricciones.</p>
-                </div>
-                <div class="reveal p-8 rounded-[2rem] glass hover:bg-white transition-all shadow-sm group" style="transition-delay: 0.1s;">
-                    <div class="w-12 h-12 bg-teal-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-teal-500/20">
-                        <i data-lucide="repeat" class="text-white w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-800">Optimización</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Analizamos tu flujo operativo para eliminar redundancias y cuellos de botella mediante código.</p>
-                </div>
-                <div class="reveal p-8 rounded-[2rem] glass hover:bg-white transition-all shadow-sm group" style="transition-delay: 0.2s;">
-                    <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/20">
-                        <i data-lucide="bot" class="text-white w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-slate-800">Automatización</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Bots y circuitos que trabajan 24/7 sin errores, liberando a tu equipo para lo importante.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN 4: INGENIERÍA / DASHBOARD -->
-    <section id="nosotros" class="snap-start py-20 bg-slate-950 text-white relative min-h-[100svh] flex items-center overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="reveal">
-                    <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight">Expertos en <br>Ingeniería de Procesos</h2>
-                    <p class="text-slate-400 text-base md:text-lg mb-8 leading-relaxed">En MaxSoftware, no vemos el software como un producto aislado, sino como una pieza de relojería para tu engranaje operativo.</p>
-                    <ul class="space-y-6">
-                        <li class="flex items-center gap-4 text-lg"><i data-lucide="zap" class="text-blue-400 w-6 h-6"></i> Velocidad de implementación</li>
-                        <li class="flex items-center gap-4 text-lg"><i data-lucide="shield" class="text-blue-400 w-6 h-6"></i> Seguridad de grado bancario</li>
-                        <li class="flex items-center gap-4 text-lg"><i data-lucide="trending-up" class="text-blue-400 w-6 h-6"></i> Escalabilidad infinita</li>
+        <!-- Clientes -->
+        <section class="clients" id="clientes" data-nav="light">
+            <div class="wrap">
+                <div class="trust">
+                    <h2 class="reveal">Empresas que ya <u>trabajan en automático</u> con nuestros sistemas<span class="dot">.</span></h2>
+                    <ul class="marks reveal" style="--d:.08s">
+                        <li class="mk mk1"><small>Transporte</small><b>Rodriguez</b></li>
+                        <li class="mk mk2"><small>Lácteos</small><b>Castel</b></li>
+                        <li class="mk mk3"><b>ariana</b><small>Lencería</small></li>
+                        <li class="mk mk4"><b>Gina</b><small>indumentaria</small></li>
+                        <li class="mk mk5"><b>MyM</b><small>Distribuidora</small></li>
                     </ul>
                 </div>
 
-                <div class="reveal relative max-w-md mx-auto w-full" style="transition-delay: 0.2s;">
-                    <div class="absolute -inset-10 bg-blue-600/20 blur-[80px] rounded-full"></div>
-                    <div class="dark-glass p-6 sm:p-8 rounded-[2.5rem] border border-white/10 relative overflow-hidden shadow-3xl">
-                        <div class="flex items-center justify-between mb-8">
-                            <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
-                            <div class="px-2 py-0.5 rounded-full bg-slate-800 text-[10px] font-bold text-slate-400 border border-slate-700 uppercase tracking-widest">Live System</div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-4 mb-8">
-                            <div class="p-4 bg-white/5 rounded-2xl border border-white/5 text-center"><span class="text-[10px] text-slate-500 block mb-1">Ahorro</span><span class="text-xl font-bold text-green-400">+$12,400</span></div>
-                            <div class="p-4 bg-white/5 rounded-2xl border border-white/5 text-center"><span class="text-[10px] text-slate-500 block mb-1">Auto.</span><span class="text-xl font-bold text-blue-400">98.2%</span></div>
-                        </div>
-                        <div class="space-y-4 font-mono text-[10px] leading-relaxed">
-                            <p class="text-blue-400 opacity-80 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span> SYSTEM_LOG: Running optimization...</p>
-                            <div class="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-blue-500 w-[75%] animate-[progress_3s_infinite_linear]"></div></div>
-                            <p class="text-slate-500">> Found 14 bottleneck points.</p>
-                            <p class="text-green-400">> Applying MaxSoftware Fix... [OK]</p>
-                        </div>
+                <div class="results">
+                    <div class="head">
+                        <h2 class="reveal">Resultados que se notan <span class="tone">desde el primer mes.</span></h2>
+                        <p class="reveal" style="--d:.08s">Menos carga manual, menos errores y una operación que sigue funcionando aunque nadie esté mirando.</p>
+                    </div>
+                    <div class="tiles3">
+                        <div class="stat blue reveal"><b>+40%</b><div><h3>Ahorro operativo</h3><p>Menos horas dedicadas a tareas repetitivas y a corregir errores de carga.</p></div></div>
+                        <div class="stat ink reveal" style="--d:.08s"><b>24/7</b><div><h3>Sistemas siempre activos</h3><p>Los circuitos automatizados trabajan de noche, fines de semana y feriados.</p></div></div>
+                        <div class="stat reveal" style="--d:.16s"><b>2–4 sem.</b><div><h3>Para ponerlo en marcha</h3><p>El tiempo habitual hasta tener un proceso funcionando en tu empresa.</p></div></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECCIÓN 5: TESTIMONIOS -->
-    <section class="snap-start py-20 bg-slate-50 min-h-[100svh] flex items-center overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 w-full">
-            <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-16 text-center reveal">Voces de Confianza</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="reveal p-8 bg-white rounded-[2rem] shadow-sm border border-slate-100">
-                    <p class="text-lg italic text-slate-600 mb-8 leading-relaxed">"MaxSoftware transformó nuestra logística. Lo que antes nos tomaba 4 horas de carga manual, ahora se resuelve en segundos con su sistema automatizado."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-blue-600/10 rounded-full flex items-center justify-center font-bold text-blue-600">TR</div>
-                        <div>
-                            <span class="block font-bold text-slate-900">Gerencia Operativa</span>
-                            <span class="text-sm text-slate-400 italic">Transporte Rodriguez</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="reveal p-8 bg-white rounded-[2rem] shadow-sm border border-slate-100" style="transition-delay: 0.2s;">
-                    <p class="text-lg italic text-slate-600 mb-8 leading-relaxed">"Excelente atención y capacidad técnica. Entendieron nuestras necesidades desde el día uno y escalaron nuestra plataforma sin errores."</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-blue-600/10 rounded-full flex items-center justify-center font-bold text-blue-600">AL</div>
-                        <div>
-                            <span class="block font-bold text-slate-900">Dirección Comercial</span>
-                            <span class="text-sm text-slate-400 italic">Ariana Lenceria</span>
-                        </div>
+        <!-- Convergencia -->
+        <section class="weave" id="weave" data-nav="light">
+            <div class="weave-stage">
+                <div class="wrap">
+                    <h2><span class="a">Hoy tu operación vive en mil lugares.</span> <span class="b">Nosotros la unimos en un solo sistema.</span></h2>
+                    <div class="weave-art" aria-hidden="true">
+                        <svg></svg>
+                        <div class="src" style="left:12.5%;top:9%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/></svg><b>Excel</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">Stock y precios</span></div>
+                        <div class="src" style="left:27.5%;top:23%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><b>WhatsApp</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">Pedidos</span></div>
+                        <div class="src" style="left:42.5%;top:3%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><b>Papel</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">Remitos</span></div>
+                        <div class="src" style="left:57.5%;top:19%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>Mails</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">Presupuestos</span></div>
+                        <div class="src" style="left:72.5%;top:7%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><b>Reportes</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">A mano</span></div>
+                        <div class="src" style="left:87.5%;top:25%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg><b>Llamadas</b><span class="chip2"><span class="n">Manual</span><span class="y">Automático</span></span><span class="more">Reclamos</span></div>
+                        <div class="hub"><img src="logo.png" alt="" width="30" height="30">Un solo sistema</div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SECCIÓN 6: FAQ -->
-    <section class="snap-start py-20 bg-white min-h-[100svh] flex items-center">
-        <div class="max-w-3xl mx-auto px-6 w-full">
-            <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-12 reveal text-center">Preguntas Frecuentes</h2>
-            <div class="space-y-4 reveal">
-                <details class="faq-item group p-6 rounded-3xl bg-slate-50 border border-slate-100 cursor-pointer transition-all">
-                    <summary class="flex items-center justify-between font-bold text-lg list-none">
-                        ¿Cuánto toma automatizar un proceso?
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-blue-600 transition-transform"></i>
-                    </summary>
-                    <p class="mt-4 text-slate-600 leading-relaxed text-sm">Depende de la complejidad, pero nuestros desarrollos suelen estar operativos entre 2 a 4 semanas, con impacto inmediato.</p>
-                </details>
-                <details class="faq-item group p-6 rounded-3xl bg-slate-50 border border-slate-100 cursor-pointer transition-all">
-                    <summary class="flex items-center justify-between font-bold text-lg list-none">
-                        ¿Mi empresa es pequeña, esto me sirve?
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-blue-600 transition-transform"></i>
-                    </summary>
-                    <p class="mt-4 text-slate-600 leading-relaxed text-sm">Absolutamente. El software a medida permite que las pequeñas empresas compitan al automatizar tareas que requerirían contratar un equipo completo.</p>
-                </details>
-                <details class="faq-item group p-6 rounded-3xl bg-slate-50 border border-slate-100 cursor-pointer transition-all">
-                    <summary class="flex items-center justify-between font-bold text-lg list-none">
-                        ¿Ofrecen mantenimiento post-entrega?
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-blue-600 transition-transform"></i>
-                    </summary>
-                    <p class="mt-4 text-slate-600 leading-relaxed text-sm">Sí, todos nuestros sistemas incluyen planes de mantenimiento y escalado para que tu software crezca junto a tu negocio.</p>
-                </details>
+        <!-- Alcance -->
+        <section class="scope" data-nav="light">
+            <div class="wrap">
+                <h2 class="reveal"><span class="tone">Si se repite todos los días,</span> lo puede hacer un sistema<span class="dot">.</span></h2>
+                <p class="reveal" style="--d:.08s">Construimos a medida lo que tu operación necesita, sumamos IA donde aporta y lo conectamos con las herramientas que ya usás.</p>
             </div>
-        </div>
-    </section>
+            <div class="rows" aria-hidden="true">
+                <div class="row"><ul>
+                    <li>Agentes de IA</li><li>Sistemas de gestión</li><li>Control de stock</li><li>Facturación</li><li>Logística</li><li>Reportes en vivo</li><li>Integraciones</li>
+                </ul></div>
+                <div class="row rev"><ul>
+                    <li>Automatización con IA</li><li>Chatbots</li><li>Paneles de control</li><li>Apps web</li><li>APIs</li><li>Adiós a las planillas</li>
+                </ul></div>
+            </div>
+        </section>
 
-    <!-- SECCIÓN 7: CONTACTO (MOBILE READY) -->
-    <section id="contacto" class="snap-start py-20 min-h-[100svh] flex items-center">
-        <div class="max-w-6xl mx-auto px-4 w-full">
-            <div class="reveal bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-slate-100">
-                
-                <!-- Info -->
-                <div class="bg-blue-600 p-8 md:p-12 text-white md:w-5/12 flex flex-col justify-between relative overflow-hidden">
-                    <div class="relative z-10">
-                        <h2 class="text-3xl md:text-4xl font-bold mb-4">Hablemos de tu próximo paso</h2>
-                        <p class="mb-8 text-blue-100 text-sm">Cuéntanos tus desafíos operativos. Te responderemos en menos de 24hs.</p>
-                    </div>
-                    <div class="space-y-6 relative z-10">
-                        <div class="flex items-center gap-4 group cursor-pointer">
-                            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shrink-0">
-                                <i data-lucide="mail" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-sm md:text-base font-medium break-all">lopeznietomaximiliano@gmail.com</span>
-                        </div>
-                        <div class="flex items-center gap-4 group cursor-pointer">
-                            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center shrink-0">
-                                <i data-lucide="phone" class="w-5 h-5"></i>
-                            </div>
-                            <span class="text-sm md:text-base font-medium">+54 9 351 - 6525293</span>
-                        </div>
-                    </div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+        <!-- Servicios -->
+        <section class="services" id="servicios" data-nav="light">
+            <div class="wrap">
+                <div class="head">
+                    <h2 class="reveal">Sumamos una pieza a tu sistema.<br><span class="tone">O nos ocupamos de todo.</span></h2>
+                    <p class="reveal" style="--d:.08s">Cada empresa tiene su propio engranaje. Elegimos juntos por dónde empezar según dónde se pierde más tiempo hoy.</p>
                 </div>
-                
-                <!-- Form -->
-                <div class="p-8 md:p-12 md:w-7/12 bg-white">
-                    <form id="contact-form" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Nombre</label>
-                                <input type="text" name="nombre" required class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 transition-all placeholder:text-slate-300" placeholder="Tu nombre">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Email</label>
-                                <input type="email" name="email" required class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 transition-all placeholder:text-slate-300" placeholder="correo@ejemplo.com">
-                            </div>
+                <div class="cards">
+                    <article class="card reveal">
+                        <span class="k">Desarrollo core</span>
+                        <h3>¿Necesitás un sistema propio para tu operación crítica?</h3>
+                        <p>Software robusto y a medida, diseñado para durar y escalar sin fricciones junto a tu negocio.</p>
+                        <footer>
+                            <span class="dots" aria-hidden="true"><i class="f" style="--n:0"></i><i class="f" style="--n:1"></i><i class="f" style="--n:2"></i><i class="f" style="--n:3"></i><i class="f" style="--n:4"></i><i class="f" style="--n:5"></i><i class="f" style="--n:6"></i><i class="f" style="--n:7"></i><i class="f" style="--n:8"></i></span>
+                            <a href="#contacto" aria-label="Consultar por desarrollo core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </footer>
+                    </article>
+                    <article class="card reveal" style="--d:.08s">
+                        <span class="k">Optimización</span>
+                        <h3>¿Tu circuito funciona, pero es lento y repetitivo?</h3>
+                        <p>Analizamos tu flujo operativo para eliminar redundancias y cuellos de botella mediante código.</p>
+                        <footer>
+                            <span class="dots" aria-hidden="true"><i style="--n:0"></i><i class="f" style="--n:1"></i><i class="f" style="--n:2"></i><i style="--n:3"></i><i class="f" style="--n:4"></i><i class="f" style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i class="f" style="--n:8"></i></span>
+                            <a href="#contacto" aria-label="Consultar por optimización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </footer>
+                    </article>
+                    <article class="card reveal" style="--d:.16s">
+                        <span class="k">Automatización</span>
+                        <h3>¿Querés sacarle a tu equipo las tareas manuales?</h3>
+                        <p>Bots y circuitos que trabajan 24/7 sin errores, para que tu gente se dedique a lo importante.</p>
+                        <footer>
+                            <span class="dots" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i class="f" style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i></span>
+                            <a href="#contacto" aria-label="Consultar por automatización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </footer>
+                    </article>
+                    <article class="card ai reveal" style="--d:.24s">
+                        <span class="k">Agentes de IA</span>
+                        <h3>¿Y si un agente atendiera, cargara y resolviera por vos?</h3>
+                        <p>Desarrollamos agentes de IA que responden consultas, leen documentos y ejecutan tareas dentro de tus sistemas.</p>
+                        <footer>
+                            <span class="dots" aria-hidden="true"><i style="--n:0"></i><i class="f" style="--n:1"></i><i style="--n:2"></i><i class="f" style="--n:3"></i><i class="f" style="--n:4"></i><i class="f" style="--n:5"></i><i style="--n:6"></i><i class="f" style="--n:7"></i><i style="--n:8"></i></span>
+                            <a href="#contacto" aria-label="Consultar por agentes de IA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </footer>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proceso -->
+        <section class="process" id="proceso" data-nav="light">
+            <div class="wrap">
+                <div class="process-grid">
+                    <div class="process-intro reveal">
+                        <span class="tag">Cómo trabajamos</span>
+                        <h2>Nuestro proceso. <span class="tone">Simple, directo, medible.</span></h2>
+                        <p>Sin proyectos eternos ni sorpresas: sabés qué vas a recibir, cuándo y qué impacto debería tener.</p>
+                        <a href="#contacto" class="btn btn-blue">Agendar una llamada
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                    </div>
+                    <ol class="steps">
+                        <li class="reveal">
+                            <span class="n">01</span>
+                            <div><small>Paso 1</small><h3>Llamada de diagnóstico.</h3><p>Nos contás cómo trabajás hoy y dónde se traba la operación. Te respondemos en menos de 24 horas.</p></div>
+                        </li>
+                        <li class="reveal">
+                            <span class="n">02</span>
+                            <div><small>Paso 2</small><h3>Relevamos tu circuito.</h3><p>Mapeamos el proceso de punta a punta, detectamos cuellos de botella y definimos juntos el alcance.</p></div>
+                        </li>
+                        <li class="reveal">
+                            <span class="n">03</span>
+                            <div><small>Paso 3</small><h3>Desarrollamos y ponemos en marcha.</h3><p>Nuestros desarrollos suelen estar operativos entre 2 y 4 semanas, con impacto desde el primer día.</p></div>
+                        </li>
+                        <li class="reveal">
+                            <span class="n">04</span>
+                            <div><small>Paso 4</small><h3>Mantenemos y escalamos.</h3><p>Todos los sistemas incluyen planes de mantenimiento para que el software crezca junto a tu negocio.</p></div>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="manifesto">
+                    <div class="reveal"><span class="tag">Ingeniería de procesos</span></div>
+                    <div class="reveal" style="--d:.08s">
+                        <blockquote>No vemos el software como un producto aislado, <span class="tone">sino como una pieza de relojería para tu engranaje operativo.</span></blockquote>
+                        <ul class="pillars">
+                            <li>Velocidad de implementación</li>
+                            <li>Seguridad de tus datos</li>
+                            <li>Preparado para escalar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="voices" data-nav="light">
+            <div class="wrap">
+                <span class="tag reveal">Testimonios</span>
+                <h2 class="reveal">Lo que dicen quienes ya trabajan con nosotros<span class="dot">.</span></h2>
+                <div class="quotes">
+                    <figure class="quote reveal">
+                        <p>“MaxSoftware transformó nuestra logística. Lo que antes nos tomaba 4 horas de carga manual, ahora se resuelve en segundos con su sistema automatizado.”</p>
+                        <footer><span class="av">TR</span><span><b>Gerencia Operativa</b><small>Transporte Rodriguez</small></span></footer>
+                    </figure>
+                    <figure class="quote alt reveal" style="--d:.1s">
+                        <p>“Excelente atención y capacidad técnica. Entendieron nuestras necesidades desde el día uno y escalaron nuestra plataforma sin errores.”</p>
+                        <footer><span class="av">AL</span><span><b>Dirección Comercial</b><small>Ariana Lencería</small></span></footer>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq" data-nav="light">
+            <div class="wrap">
+                <div class="faq-grid">
+                    <div class="reveal">
+                        <span class="tag">Preguntas frecuentes</span>
+                        <h2>Antes de empezar<span class="dot">.</span></h2>
+                        <p>¿Tenés otra duda? <a href="#contacto">Escribinos</a> y te respondemos en menos de 24 horas.</p>
+                    </div>
+                    <div class="reveal" style="--d:.08s">
+                        <details open>
+                            <summary>¿Cuánto toma automatizar un proceso?<i></i></summary>
+                            <p>Depende de la complejidad, pero nuestros desarrollos suelen estar operativos entre 2 y 4 semanas, con impacto inmediato.</p>
+                        </details>
+                        <details>
+                            <summary>Mi empresa es pequeña, ¿esto me sirve?<i></i></summary>
+                            <p>Absolutamente. El software a medida permite que las pequeñas empresas compitan al automatizar tareas que requerirían contratar un equipo completo.</p>
+                        </details>
+                        <details>
+                            <summary>¿Ofrecen mantenimiento después de la entrega?<i></i></summary>
+                            <p>Sí. Todos nuestros sistemas incluyen planes de mantenimiento y escalado para que tu software crezca junto a tu negocio.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contacto + footer -->
+    <section class="contact dark" id="contacto" data-nav="dark">
+        <div class="wrap">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <span class="tag">Contacto</span>
+                    <h2>Si tenés un proceso que te frena, <span class="tone">hablemos.</span></h2>
+                    <p>Contanos tus desafíos operativos. Te respondemos en menos de 24 horas.</p>
+                    <div class="ways">
+                        <a href="mailto:lopeznietomaximiliano@gmail.com">
+                            <span><small>Email</small><b>lopeznietomaximiliano@gmail.com</b></span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                        </a>
+                        <a href="tel:+5493516525293">
+                            <span><small>Teléfono</small><b>+54 9 351 652-5293</b></span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="form reveal" style="--d:.1s">
+                    <h3>Contanos tu proyecto</h3>
+                    <p>Completá el formulario y coordinamos una llamada.</p>
+                    <form id="contact-form" novalidate>
+                        <div class="two">
+                            <label class="field"><span>Nombre</span><input type="text" name="nombre" required minlength="2" maxlength="100" autocomplete="name" placeholder="Tu nombre"><em></em></label>
+                            <label class="field"><span>Email</span><input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="correo@empresa.com"><em></em></label>
                         </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Servicio</label>
-                            <select name="servicio" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:border-blue-600 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%2364748b%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20d%3D%22m19%209-7%207-7-7%22%2F%3E%3C%2Fsvg%3E')] bg-[length:20px_20px] bg-[right_1.25rem_center] bg-no-repeat cursor-pointer">
+                        <div class="two">
+                            <label class="field"><span>Empresa <i>opcional</i></span><input type="text" name="empresa" maxlength="120" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
+                            <label class="field"><span>Teléfono o WhatsApp <i>opcional</i></span><input type="tel" name="telefono" maxlength="40" autocomplete="tel" placeholder="351 000-0000"></label>
+                        </div>
+                        <label class="field"><span>¿En qué te podemos ayudar?</span>
+                            <select name="servicio">
                                 <option>Desarrollo de Software</option>
                                 <option>Mejora de Procesos</option>
                                 <option>Automatización de Circuitos</option>
+                                <option>Agentes y Automatización con IA</option>
                                 <option>Consultoría General</option>
                             </select>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest ml-1">Mensaje</label>
-                            <textarea name="mensaje" rows="4" class="w-full px-5 py-3.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 transition-all resize-none placeholder:text-slate-300" placeholder="Detalles de tu proyecto..."></textarea>
-                        </div>
-                        <button type="submit" id="submit-btn" class="w-full py-4 bg-blue-600 text-white rounded-xl font-black hover:bg-blue-700 shadow-xl shadow-blue-500/30 active:scale-95 transition-all text-sm uppercase tracking-widest mt-2">Enviar Solicitud</button>
+                        </label>
+                        <label class="field"><span>Mensaje</span><textarea name="mensaje" rows="4" required minlength="10" maxlength="4000" placeholder="¿Qué proceso te gustaría mejorar?"></textarea><em></em></label>
+                        <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                        <button type="submit" class="btn btn-ink" id="submit-btn">Enviar solicitud</button>
                     </form>
-                    <div id="form-status" class="mt-6 p-4 rounded-2xl hidden text-center font-bold text-sm"></div>
+                    <div class="status" id="form-status" role="status" aria-live="polite"></div>
+                    <div class="sent" id="form-sent" hidden tabindex="-1">
+                        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+                        <h3>¡Listo, recibimos tu consulta!</h3>
+                        <p>Te respondemos en menos de 24 horas al correo que nos dejaste.</p>
+                        <button type="button" class="btn btn-line" id="form-again">Enviar otra consulta</button>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <footer class="foot">
+            <div class="wrap">
+                <div class="foot-grid">
+                    <div>
+                        <a href="#inicio" class="logo">
+                            <img src="logo.png" alt="" width="30" height="30">
+                            MaxSoftware
+                        </a>
+                        <p class="foot-claim"><span class="tone">Ingeniería que</span> transforma negocios.</p>
+                    </div>
+                    <div>
+                        <h4>Explorá</h4>
+                        <ul>
+                            <li><a href="#servicios">Servicios</a></li>
+                            <li><a href="#proceso">Proceso</a></li>
+                            <li><a href="#clientes">Clientes</a></li>
+                            <li><a href="#faq">Preguntas</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Servicios</h4>
+                        <ul>
+                            <li><a href="#servicios">Desarrollo core</a></li>
+                            <li><a href="#servicios">Optimización</a></li>
+                            <li><a href="#servicios">Automatización</a></li>
+                            <li><a href="#servicios">Agentes de IA</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>¡Hablemos!</h4>
+                        <ul>
+                            <li><a href="tel:+5493516525293">+54 9 351 652-5293</a></li>
+                            <li><a href="mailto:lopeznietomaximiliano@gmail.com" style="font-size:15px;overflow-wrap:anywhere">lopeznietomaximiliano@gmail.com</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="foot-end">
+                    <span>MaxSoftware <span id="year">2026</span> — Argentina. Todos los derechos reservados.</span>
+                    <a href="#inicio" class="top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+                </div>
+            </div>
+        </footer>
     </section>
 
-    <!-- Footer -->
-    <footer class="snap-start py-12 border-t border-slate-200 bg-white/50">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <span class="text-2xl font-black text-slate-800 tracking-tighter">Max<span class="text-blue-600">Software</span></span>
-            <p class="text-slate-400 text-xs mt-3 font-medium">Ingeniería que transforma negocios.<br>Argentina &copy; 2025</p>
-        </div>
-    </footer>
-
     <script>
-        lucide.createIcons();
+        (function () {
+            var root = document.documentElement;
+            var nav = document.getElementById('nav');
+            var burger = document.getElementById('burger');
+            var menu = document.getElementById('menu');
 
-        // Reveal Animation
-        const reveals = document.querySelectorAll(".reveal");
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) entry.target.classList.add("active");
-            });
-        }, { threshold: 0.1 });
-        reveals.forEach(r => observer.observe(r));
+            document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Mobile Menu logic
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuSidebar = mobileMenu.querySelector('div');
-        const openBtn = document.getElementById('mobile-menu-open');
-        const closeBtn = document.getElementById('mobile-menu-close');
-
-        const toggleMenu = (show) => {
-            if(show) {
-                mobileMenu.classList.remove('pointer-events-none', 'opacity-0');
-                menuSidebar.classList.remove('translate-x-full');
-                document.body.style.overflow = 'hidden';
-            } else {
-                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
-                menuSidebar.classList.add('translate-x-full');
-                document.body.style.overflow = '';
+            // Nav: color según la sección que queda debajo
+            var zones = [].slice.call(document.querySelectorAll('[data-nav]'));
+            var ticking = false;
+            function paintNav() {
+                ticking = false;
+                var y = nav.offsetHeight / 2, theme = 'dark';
+                for (var i = 0; i < zones.length; i++) {
+                    var r = zones[i].getBoundingClientRect();
+                    if (r.top <= y && r.bottom > y) { theme = zones[i].dataset.nav; break; }
+                }
+                nav.classList.toggle('light', theme === 'light');
+                nav.classList.toggle('scrolled', window.scrollY > 12);
             }
-        };
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; requestAnimationFrame(paintNav); }
+            }, { passive: true });
+            window.addEventListener('resize', paintNav);
+            paintNav();
 
-        openBtn.onclick = () => toggleMenu(true);
-        closeBtn.onclick = () => toggleMenu(false);
-        document.querySelectorAll('.mobile-link').forEach(link => link.onclick = () => toggleMenu(false));
+            // Menú móvil
+            function setMenu(open) {
+                root.classList.toggle('menu-open', open);
+                burger.setAttribute('aria-expanded', open);
+                burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+                document.body.style.overflow = open ? 'hidden' : '';
+            }
+            burger.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
+            menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-        // Form Logic
-        const form = document.getElementById("contact-form");
-        const status = document.getElementById("form-status");
-        const btn = document.getElementById("submit-btn");
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykTp1Ef8pbLxxrCtWGqUuNzRe2D8yd817kGAJy-iqx4pk8HnUygQ3Gmxb0S4jYk9itDA/exec";
+            // Aparición al hacer scroll
+            var items = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                items.forEach(function (el) { io.observe(el); });
+            } else {
+                items.forEach(function (el) { el.classList.add('in'); });
+            }
 
-        form.onsubmit = async (e) => {
-            e.preventDefault();
-            btn.disabled = true; btn.innerText = "PROCESANDO...";
-            try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, { method: "POST", body: new FormData(form) });
-                if (response.ok) {
-                    form.reset();
-                    status.innerText = "¡SOLICITUD ENVIADA CON ÉXITO!";
-                    status.className = "mt-6 p-4 rounded-2xl bg-green-50 text-green-700 block text-xs tracking-widest font-bold";
-                } else throw Error();
-            } catch {
-                status.innerText = "ERROR AL ENVIAR. INTENTA DE NUEVO.";
-                status.className = "mt-6 p-4 rounded-xl bg-red-50 text-red-700 block text-xs font-bold";
-            } finally { btn.disabled = false; btn.innerText = "Enviar Solicitud"; }
-        };
+            // Marquesina: duplicar contenido para el loop continuo
+            document.querySelectorAll('.row').forEach(function (row) {
+                row.appendChild(row.firstElementChild.cloneNode(true));
+            });
+
+            // Convergencia: las líneas se dibujan según el scroll
+            var weave = document.getElementById('weave');
+            var art = weave.querySelector('.weave-art');
+            var wsvg = art.querySelector('svg');
+            var srcs = [].slice.call(art.querySelectorAll('.src'));
+            var NS = 'http://www.w3.org/2000/svg';
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var lines = [], trunk = null, wTick = false;
+            function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+            function mk(d, cls) {
+                var el = document.createElementNS(NS, 'path');
+                el.setAttribute('d', d);
+                if (cls) el.setAttribute('class', cls);
+                wsvg.appendChild(el);
+                var len = el.getTotalLength();
+                el.style.strokeDasharray = len + ' ' + len;
+                return { el: el, len: len };
+            }
+            function buildWeave() {
+                var W = art.clientWidth, H = art.clientHeight;
+                if (!W || !H) return;
+                wsvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+                while (wsvg.firstChild) wsvg.removeChild(wsvg.firstChild);
+                var cx = W / 2, cy = H * 0.74;
+                lines = srcs.map(function (el) {
+                    var x = el.offsetLeft, y = el.offsetTop + el.offsetHeight;
+                    var mid = Math.max(y + 12, H * 0.42);
+                    var d = 'M' + x + ' ' + y + ' L' + x + ' ' + mid + ' C' + x + ' ' + (mid + H * 0.2) + ' ' + cx + ' ' + (cy - H * 0.2) + ' ' + cx + ' ' + cy;
+                    var base = mk(d), pulse = mk(d, 'pulse');
+                    return { base: base.el, pulse: pulse.el, len: base.len };
+                });
+                trunk = mk('M' + cx + ' ' + cy + ' L' + cx + ' ' + (H * 0.87 + 4), 'trunk');
+                paintWeave();
+            }
+            function paintWeave() {
+                wTick = false;
+                if (!trunk) return;
+                var r = weave.getBoundingClientRect();
+                var total = r.height - window.innerHeight;
+                var p = reduced || total <= 0 ? 1 : clamp(-r.top / total);
+                lines.forEach(function (l, i) {
+                    var t = clamp((p - 0.04) / 0.6 * 1.3 - i * 0.05);
+                    var dash = l.len * 0.14;
+                    l.base.style.strokeDashoffset = l.len * (1 - t);
+                    l.pulse.style.strokeDasharray = dash + ' ' + l.len * 2;
+                    l.pulse.style.strokeDashoffset = dash - t * (l.len + dash);
+                    l.pulse.style.opacity = t > 0 && t < 1 ? 1 : 0;
+                });
+                trunk.el.style.strokeDashoffset = trunk.len * (1 - clamp((p - 0.68) / 0.1));
+                weave.classList.toggle('done', p > 0.78);
+            }
+            window.addEventListener('scroll', function () {
+                if (!wTick) { wTick = true; requestAnimationFrame(paintWeave); }
+            }, { passive: true });
+            if ('ResizeObserver' in window) new ResizeObserver(buildWeave).observe(art);
+            else { window.addEventListener('resize', buildWeave); }
+            buildWeave();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildWeave);
+
+            // Formulario
+            var form = document.getElementById('contact-form');
+            var status = document.getElementById('form-status');
+            var btn = document.getElementById('submit-btn');
+            var sent = document.getElementById('form-sent');
+            var intro = form.parentNode.querySelectorAll(':scope > h3, :scope > p');
+            var MENSAJES = {
+                nombre: 'Decinos tu nombre.',
+                email: 'Revisá el email, así podemos responderte.',
+                mensaje: 'Contanos un poco más (al menos 10 caracteres).'
+            };
+
+            function marcar(name, msg) {
+                var el = form.elements[name];
+                if (!el) return;
+                var field = el.closest('.field');
+                var em = field.querySelector('em');
+                field.classList.toggle('bad', !!msg);
+                el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+                if (em) em.textContent = msg || '';
+            }
+            function validar() {
+                var primero = null;
+                Object.keys(MENSAJES).forEach(function (name) {
+                    var el = form.elements[name];
+                    var ok = el.value.trim().length >= (el.minLength > 0 ? el.minLength : 1) && el.checkValidity();
+                    marcar(name, ok ? '' : MENSAJES[name]);
+                    if (!ok && !primero) primero = el;
+                });
+                return primero;
+            }
+            Object.keys(MENSAJES).forEach(function (name) {
+                form.elements[name].addEventListener('input', function () {
+                    if (this.closest('.field').classList.contains('bad')) marcar(name, '');
+                });
+            });
+            function mostrarForm(ver) {
+                form.hidden = !ver;
+                sent.hidden = ver;
+                intro.forEach(function (el) { el.hidden = !ver; });
+            }
+            document.getElementById('form-again').addEventListener('click', function () {
+                mostrarForm(true);
+                form.elements.nombre.focus();
+            });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                status.className = 'status';
+                var bad = validar();
+                if (bad) { bad.focus(); return; }
+                btn.disabled = true;
+                btn.textContent = 'Enviando…';
+                try {
+                    var res = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+                    });
+                    var data = await res.json().catch(function () { return null; });
+                    if (res.ok && data && data.ok) {
+                        form.reset();
+                        mostrarForm(false);
+                        sent.focus();
+                    } else if (data && data.errores) {
+                        Object.keys(data.errores).forEach(function (name) { marcar(name, data.errores[name]); });
+                        var first = form.querySelector('.field.bad input, .field.bad textarea');
+                        if (first) first.focus();
+                    } else {
+                        throw new Error((data && data.error) || '');
+                    }
+                } catch (err) {
+                    status.textContent = err.message || 'No pudimos enviar el mensaje. Probá de nuevo o escribinos por email.';
+                    status.className = 'status err';
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Enviar solicitud';
+                }
+            });
+        })();
     </script>
 </body>
 </html>
